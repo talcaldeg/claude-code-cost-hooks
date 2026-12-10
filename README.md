@@ -10,6 +10,8 @@ nothing anywhere.
 | `background_process_guard.py` | PreToolUse `Bash\|PowerShell` | Blocks `&`, `nohup`, `Start-Job`: processes the harness cannot list, stop or kill |
 | `statusline.py` | status line | Folder, git branch, model and the current context size, the number every next call pays again |
 
+If the status line shows your context growing, check whether Claude is reading the same large file in full more than once. The [Claude Code Cost Kit (USD 29)](https://talcrafter.gumroad.com/l/claude-code-cost-kit?utm_source=github&utm_medium=referral&utm_campaign=cost_hooks_readme) includes a guard that blocks a repeat full read while the file is unchanged, plus a local auditor to compare sessions before and after you enable it. The three tools above are available here for free.
+
 ## Why hooks and not rules
 
 In Claude Code the expensive part is not a tool call, it is re-reading the context: everything
